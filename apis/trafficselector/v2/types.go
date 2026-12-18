@@ -218,6 +218,7 @@ type TrafficSelectorPeer struct {
 // CIDRString represents a string that should contain an IP address/CIDR blocks.
 // We enforce a generous MaxLength to bound the CEL estimator cost during CRD validation.
 // +kubebuilder:validation:MaxLength=48
+// +kubebuilder:validation:XValidation:rule="isCIDR(self)",message="CIDRs elements must be valid CIDRs (e.g. 192.168.1.0/24)"
 // +k8s:openapi-gen=true
 type CIDRString string
 
@@ -226,7 +227,6 @@ type TrafficSelectorIPBlock struct {
 	// CIDRs is a list of strings representing multiple IP Blocks.
 	// +listType=atomic
 	// +kubebuilder:validation:MaxItems=100
-	// +kubebuilder:validation:XValidation:rule="self.all(x, isCIDR(x))",message="CIDRs elements must be valid CIDRs (e.g. 192.168.1.0/24)"
 	CIDRs []CIDRString `json:"cidrs"`
 }
 
